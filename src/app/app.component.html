@@ -70,7 +70,7 @@
 
           <div class="acciones">
             <button [disabled]="pokemon.nivel === 100" (click)="subirNivel(pokemon)">Subir nivel</button>
-            <button class="borrar" (click)="eliminar(pokemon)">Eliminar</button>
+            <button class="borrar" (click)="aEliminar = pokemon">Eliminar</button>
           </div>
         </div>
       } @empty {
@@ -78,4 +78,30 @@
       }
     </div>
   </div>
+
+  @if (subio) {
+    <div class="fondo">
+      <div class="ventana" role="dialog" aria-modal="true">
+        <h2>¡Felicidades!</h2>
+        <img [src]="subio.imagenUrl" [alt]="subio.nombre">
+        <p>{{ subio.nombre }} aumentó su nivel</p>
+        <p class="nivel">Nivel {{ subio.nivel - 1 }} &gt; {{ subio.nivel }}</p>
+        <button class="guardar" (click)="subio = null">Aceptar</button>
+      </div>
+    </div>
+  }
+
+  @if (aEliminar) {
+    <div class="fondo">
+      <div class="ventana" role="dialog" aria-modal="true">
+        <h2>¿Eliminar a {{ aEliminar.nombre }}?</h2>
+        <img [src]="aEliminar.imagenUrl" [alt]="aEliminar.nombre">
+        <p>Ya no podrás recuperarlo</p>
+        <div class="acciones">
+          <button (click)="aEliminar = null">Cancelar</button>
+          <button class="borrar" (click)="confirmarEliminar()">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  }
 }

@@ -217,7 +217,48 @@ button:hover {
   opacity: 0.5;
   cursor: not-allowed;
 }
+/* Ventanas */
+.fondo {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 17, 14, 0.8);
+}
 
+.ventana {
+  width: 320px;
+  padding: 24px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.8;
+  background: #4a423a;
+  border: 6px solid;
+  border-color: #b39b6d #6e5c3c #6e5c3c #b39b6d;
+}
+
+.ventana h2 {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #b39b6d;
+}
+
+.ventana img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.ventana .nivel {
+  font-size: 14px;
+}
+
+.guardar {
+  color: #2b2723;
+  background: #b39b6d;
+}
 /* Pantallas pequeñas */
 @media (max-width: 700px) {
   .pagina {

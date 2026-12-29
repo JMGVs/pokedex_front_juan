@@ -20,6 +20,9 @@ export class AppComponent {
   elegido: Entrenador | null = null; // personaje marcado en la primera pantalla
   dentro = false;                    // cambia a true al presionar Seleccionar
 
+  aEliminar: Pokemon | null = null; // abre la ventana para confirmar
+  subio: Pokemon | null = null;     // abre la ventana de felicidades
+
   constructor(private pokemonService: PokemonService) {
     this.cargar();
     this.pokemonService.listarEntrenadores().subscribe(datos => {
@@ -39,14 +42,20 @@ export class AppComponent {
 
   subirNivel(pokemon: Pokemon) {
     this.pokemonService.editarNivel(pokemon.id, pokemon.nivel + 1).subscribe({
-      next: () => this.cargar(),
+      next: actualizado => {
+        this.subio = actualizado;
+        this.cargar();
+      },
       error: () => alert('No se pudo subir de nivel')
     });
   }
 
-  eliminar(pokemon: Pokemon) {
-    this.pokemonService.eliminar(pokemon.id).subscribe({
-      next: () => this.cargar(),
+  confirmarEliminar() {
+    this.pokemonService.eliminar(this.aEliminar!.id).subscribe({
+      next: () => {
+        this.aEliminar = null;
+        this.cargar();
+      },
       error: () => alert('No se pudo eliminar')
     });
   }
