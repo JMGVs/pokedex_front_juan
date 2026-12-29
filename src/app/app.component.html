@@ -36,12 +36,22 @@
       <button (click)="dentro = false">Cambiar personaje</button>
       <button class="guardar" (click)="abrirFormulario()">+ Registrar Pokémon</button>
 
+      <h2>Buscar</h2>
+      <input [(ngModel)]="buscar" placeholder="Nombre o nivel" aria-label="Buscar por nombre o nivel">
+
       <h2>Tipo</h2>
       <select [(ngModel)]="tipo" aria-label="Filtrar por tipo">
         <option value="">Todos</option>
         @for (t of tipos; track t) {
           <option [value]="t">{{ t }}</option>
         }
+      </select>
+
+      <h2>Ordenar</h2>
+      <select [(ngModel)]="orden" aria-label="Ordenar por nivel">
+        <option value="">Sin orden</option>
+        <option value="mayor">Mayor nivel</option>
+        <option value="menor">Menor nivel</option>
       </select>
     </aside>
 
@@ -75,7 +85,7 @@
           </div>
         </div>
       } @empty {
-        <p>No hay Pokémon registrados</p>
+        <p>{{ buscar || tipo ? 'No se encontraron Pokémon' : 'No hay Pokémon registrados' }}</p>
       }
     </div>
   </div>

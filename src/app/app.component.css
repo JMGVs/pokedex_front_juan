@@ -120,6 +120,10 @@ h1 {
   padding: 12px;
 }
 
+.panel input {
+  box-sizing: border-box;
+}
+
 .panel button {
   margin-bottom: 8px;
 }

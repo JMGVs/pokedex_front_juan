@@ -15,13 +15,14 @@ export class AppComponent {
 
   tipos = ['Agua', 'Dragón', 'Eléctrico', 'Fantasma', 'Fuego', 'Hielo',
     'Normal', 'Planta', 'Psíquico', 'Roca', 'Tierra', 'Veneno', 'Volador'];
-  tipo = ''; // vacío significa todos
+  tipo = '';   // vacío significa todos
+  buscar = ''; // nombre o nivel que se escribe en el buscador
+  orden = '';  // vacío, 'mayor' o 'menor'
 
   elegido: Entrenador | null = null; // personaje marcado en la primera pantalla
-  dentro = false;// cambia a true al presionar Seleccionar
+  dentro = false;                    // cambia a true al presionar Seleccionar
+
   // imágenes que se pueden elegir en el formulario
-
-
   imagenes = ['squirtle', 'growlithe', 'cubone', 'ditto',
     'eevee', 'vaporeon', 'jolteon', 'flareon',
     'charmander', 'raichu', 'vulpix', 'jigglypuff', 'meowth',
@@ -67,6 +68,8 @@ export class AppComponent {
     this.errores = {};
     this.mostrarFormulario = true;
   }
+
+  // si el segundo tipo quedó igual al primero, lo quita
   cambioTipo() {
     if (this.nuevo.tipoSecundario === this.nuevo.tipo) {
       this.nuevo.tipoSecundario = '';
@@ -87,6 +90,7 @@ export class AppComponent {
       next: () => {
         this.mostrarFormulario = false;
         this.tipo = '';
+        this.buscar = '';
         this.cargar();
       },
       error: respuesta => {
@@ -122,11 +126,22 @@ export class AppComponent {
     return this.pokemones.filter(p => p.entrenador.id === entrenador.id).length;
   }
 
-  // Pokémon del personaje elegido, y del tipo elegido si hay uno
+  // Pokémon del personaje elegido, con el tipo, la búsqueda y el orden
   get filtrados() {
-    return this.pokemones.filter(p =>
+    const texto = this.buscar.trim().toLowerCase();
+
+    const lista = this.pokemones.filter(p =>
       p.entrenador.id === this.elegido?.id &&
-      (this.tipo === '' || p.tipo === this.tipo || p.tipoSecundario === this.tipo)
+      (this.tipo === '' || p.tipo === this.tipo || p.tipoSecundario === this.tipo) &&
+      (p.nombre.toLowerCase().includes(texto) || String(p.nivel) === texto)
     );
+
+    if (this.orden === 'mayor') {
+      lista.sort((a, b) => b.nivel - a.nivel);
+    }
+    if (this.orden === 'menor') {
+      lista.sort((a, b) => a.nivel - b.nivel);
+    }
+    return lista;
   }
 }
