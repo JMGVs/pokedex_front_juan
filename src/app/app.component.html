@@ -67,6 +67,11 @@
 
           <p>Entrenador: {{ pokemon.entrenador.nombre }}</p>
           <p>Captura: {{ pokemon.fechaCaptura }}</p>
+
+          <div class="acciones">
+            <button [disabled]="pokemon.nivel === 100" (click)="subirNivel(pokemon)">Subir nivel</button>
+            <button class="borrar" (click)="eliminar(pokemon)">Eliminar</button>
+          </div>
         </div>
       } @empty {
         <p>No hay Pokémon registrados</p>

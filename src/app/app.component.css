@@ -1,3 +1,111 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+  color: #d8cdb8;
+  background: #2b2723;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 9px;
+}
+
+h1 {
+  margin: 0 0 24px;
+  text-align: center;
+  font-size: 24px;
+  color: #b39b6d;
+}
+
+.pagina {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* Pantalla de selección */
+.seleccion {
+  min-height: 100vh;
+  margin: -24px;
+  padding: 40px 24px;
+  box-sizing: border-box;
+  text-align: center;
+  background: repeating-linear-gradient(#4a3626 0 76px, #2a1d14 76px 80px, #533d2b 80px 156px, #2a1d14 156px 160px);
+}
+
+.seleccion h1 {
+  display: inline-block;
+  padding: 16px 24px;
+  color: #2b2723;
+  background: #d8cdb8;
+  border: 4px solid #2b2723;
+}
+
+.personajes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.personaje {
+  width: 190px;
+  padding: 16px;
+  font-size: 11px;
+  background: #3a332d;
+  border: 5px solid #7a6d5e;
+}
+
+.personaje img {
+  display: block;
+  width: 130px;
+  height: 150px;
+  margin: 16px auto;
+  object-fit: contain;
+}
+
+.personaje.marcado {
+  background: #6b3a35;
+  border-color: #d8cdb8;
+  transform: translateY(-10px);
+}
+
+.detalle {
+  max-width: 600px;
+  min-height: 60px;
+  margin: 28px auto;
+  padding: 16px;
+  font-size: 11px;
+  line-height: 1.8;
+  background: #2b2723;
+  border: 4px solid #7a6d5e;
+}
+
+.entrar {
+  width: 220px;
+  padding: 14px;
+  font-size: 12px;
+  color: #2b2723;
+  background: #d8cdb8;
+}
+
+.entrar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.perfil {
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.perfil img {
+  display: block;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 8px;
+  object-fit: contain;
+}
+
 /* Panel izquierdo */
 .panel,
 .tarjeta {
@@ -92,6 +200,22 @@ button:hover {
 .vida {
   height: 100%;
   background: #8a4a42;
+}
+
+/* Botones de la tarjeta */
+.acciones {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.acciones .borrar {
+  background: #6b3a35;
+}
+
+.acciones button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* Pantallas pequeñas */

@@ -21,16 +21,34 @@ export class AppComponent {
   dentro = false;                    // cambia a true al presionar Seleccionar
 
   constructor(private pokemonService: PokemonService) {
-    this.pokemonService.listar().subscribe(datos => {
-      this.pokemones = datos;
-    });
+    this.cargar();
     this.pokemonService.listarEntrenadores().subscribe(datos => {
       this.entrenadores = datos;
     });
   }
 
+  cargar() {
+    this.pokemonService.listar().subscribe(datos => {
+      this.pokemones = datos;
+    });
+  }
+
   entrar() {
     this.dentro = true;
+  }
+
+  subirNivel(pokemon: Pokemon) {
+    this.pokemonService.editarNivel(pokemon.id, pokemon.nivel + 1).subscribe({
+      next: () => this.cargar(),
+      error: () => alert('No se pudo subir de nivel')
+    });
+  }
+
+  eliminar(pokemon: Pokemon) {
+    this.pokemonService.eliminar(pokemon.id).subscribe({
+      next: () => this.cargar(),
+      error: () => alert('No se pudo eliminar')
+    });
   }
 
   cuantos(entrenador: Entrenador) {
