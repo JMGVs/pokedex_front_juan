@@ -1,0 +1,46 @@
+/* Panel izquierdo */
+.panel {
+  width: 200px;
+  flex-shrink: 0;
+  padding: 12px;
+  background: #4a423a;
+  border: 6px solid;
+  border-color: #7a6d5e #2f2923 #2f2923 #7a6d5e;
+}
+
+.panel h2 {
+  margin: 8px 0 12px;
+  font-size: 11px;
+  color: #b39b6d;
+}
+
+button {
+  width: 100%;
+  padding: 10px 8px;
+  font: inherit;
+  color: #d8cdb8;
+  background: #2b2723;
+  border: 2px solid #7a6d5e;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #b39b6d;
+}
+
+.personaje img,
+.perfil img {
+  image-rendering: pixelated;
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 700px) {
+  .pagina {
+    flex-direction: column;
+  }
+
+  .panel {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
