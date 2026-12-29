@@ -34,6 +34,7 @@
         <b>{{ elegido?.nombre }}</b>
       </div>
       <button (click)="dentro = false">Cambiar personaje</button>
+      <button class="guardar" (click)="abrirFormulario()">+ Registrar Pokémon</button>
 
       <h2>Tipo</h2>
       <select [(ngModel)]="tipo" aria-label="Filtrar por tipo">
@@ -47,7 +48,7 @@
     <div class="lista">
       @for (pokemon of filtrados; track pokemon.id) {
         <div class="tarjeta">
-          <img [src]="pokemon.imagenUrl" [alt]="pokemon.nombre">
+          <img [src]="pokemon.imagenUrl || 'assets/pokemon/sin-imagen.png'" [alt]="pokemon.nombre">
           <h2>{{ pokemon.nombre }}</h2>
 
           <p>
@@ -66,7 +67,7 @@
           </div>
 
           <p>Entrenador: {{ pokemon.entrenador.nombre }}</p>
-          <p>Captura: {{ pokemon.fechaCaptura }}</p>
+          <p>Captura: {{ pokemon.fechaCaptura || 'Sin fecha' }}</p>
 
           <div class="acciones">
             <button [disabled]="pokemon.nivel === 100" (click)="subirNivel(pokemon)">Subir nivel</button>
@@ -79,11 +80,89 @@
     </div>
   </div>
 
+  @if (mostrarFormulario) {
+    <div class="fondo">
+      <form class="ventana formulario" (ngSubmit)="registrar()" role="dialog" aria-modal="true">
+        <h2>Registrar Pokémon</h2>
+
+        <div class="previa">
+          <img [src]="nuevo.imagenUrl || 'assets/pokemon/sin-imagen.png'" alt="Vista previa">
+          <b>{{ nuevo.nombre || '???' }}</b>
+          <span>Nivel {{ nuevo.nivel }}</span>
+        </div>
+
+        <div class="campos">
+          <label class="ancho">Nombre *
+            <input name="nombre" [(ngModel)]="nuevo.nombre" maxlength="100">
+            <small>{{ errores.nombre }}</small>
+          </label>
+
+          <label>Tipo *
+            <select name="tipo" [(ngModel)]="nuevo.tipo" (ngModelChange)="cambioTipo()">
+              <option value="">Elige uno</option>
+              @for (t of tipos; track t) {
+                <option [value]="t">{{ t }}</option>
+              }
+            </select>
+            <small>{{ errores.tipo }}</small>
+          </label>
+
+          <label>Segundo tipo
+            <select name="tipoSecundario" [(ngModel)]="nuevo.tipoSecundario">
+              <option value="">Ninguno</option>
+              @for (t of tipos; track t) {
+                @if (t !== nuevo.tipo) {
+                  <option [value]="t">{{ t }}</option>
+                }
+              }
+            </select>
+            <small>{{ errores.tiposDiferentes }}</small>
+          </label>
+
+          <label>Nivel *
+            <input name="nivel" type="number" min="1" max="100" [(ngModel)]="nuevo.nivel">
+            <small>{{ errores.nivel }}</small>
+          </label>
+
+          <label>Vida (0 a 100)
+            <input name="hp" type="number" min="0" max="100" [(ngModel)]="nuevo.hp">
+            <small>{{ errores.hp }}</small>
+          </label>
+        </div>
+
+        <div class="ancho">Imagen (opcional)
+          <div class="galeria">
+            @for (imagen of imagenes; track imagen) {
+              <button type="button" [class.elegida]="nuevo.imagenUrl === imagen"
+                (click)="nuevo.imagenUrl = nuevo.imagenUrl === imagen ? '' : imagen">
+                <img [src]="imagen" [alt]="imagen">
+              </button>
+            }
+          </div>
+        </div>
+
+        <label>Captura
+          <input name="fechaCaptura" type="date" [(ngModel)]="nuevo.fechaCaptura">
+          <small>{{ errores.fechaCaptura }}</small>
+        </label>
+
+        <label>Descripción
+          <input name="descripcion" [(ngModel)]="nuevo.descripcion" maxlength="255">
+        </label>
+
+        <div class="acciones ancho">
+          <button type="button" (click)="mostrarFormulario = false">Cancelar</button>
+          <button type="submit" class="guardar">Guardar</button>
+        </div>
+      </form>
+    </div>
+  }
+
   @if (subio) {
     <div class="fondo">
       <div class="ventana" role="dialog" aria-modal="true">
         <h2>¡Felicidades!</h2>
-        <img [src]="subio.imagenUrl" [alt]="subio.nombre">
+        <img [src]="subio.imagenUrl || 'assets/pokemon/sin-imagen.png'" [alt]="subio.nombre">
         <p>{{ subio.nombre }} aumentó su nivel</p>
         <p class="nivel">Nivel {{ subio.nivel - 1 }} &gt; {{ subio.nivel }}</p>
         <button class="guardar" (click)="subio = null">Aceptar</button>
@@ -95,7 +174,7 @@
     <div class="fondo">
       <div class="ventana" role="dialog" aria-modal="true">
         <h2>¿Eliminar a {{ aEliminar.nombre }}?</h2>
-        <img [src]="aEliminar.imagenUrl" [alt]="aEliminar.nombre">
+        <img [src]="aEliminar.imagenUrl || 'assets/pokemon/sin-imagen.png'" [alt]="aEliminar.nombre">
         <p>Ya no podrás recuperarlo</p>
         <div class="acciones">
           <button (click)="aEliminar = null">Cancelar</button>

@@ -43,4 +43,7 @@ export class PokemonService {
   listarEntrenadores() {
     return this.http.get<Entrenador[]>(this.url + '/entrenadores');
   }
+    registrar(datos: object) {
+    return this.http.post<Pokemon>(this.url + '/pokemon', datos);
+  }
 }

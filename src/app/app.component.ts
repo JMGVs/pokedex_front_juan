@@ -18,7 +18,21 @@ export class AppComponent {
   tipo = ''; // vacío significa todos
 
   elegido: Entrenador | null = null; // personaje marcado en la primera pantalla
-  dentro = false;                    // cambia a true al presionar Seleccionar
+  dentro = false;// cambia a true al presionar Seleccionar
+  // imágenes que se pueden elegir en el formulario
+
+
+  imagenes = ['squirtle', 'growlithe', 'cubone', 'ditto',
+    'eevee', 'vaporeon', 'jolteon', 'flareon',
+    'charmander', 'raichu', 'vulpix', 'jigglypuff', 'meowth',
+    'psyduck', 'abra', 'geodude', 'ponyta', 'gastly',
+    'onix', 'koffing', 'chansey', 'horsea', 'staryu',
+    'electabuzz', 'magmar', 'magikarp', 'dratini', 'mew'
+  ].map(nombre => 'assets/pokemon/' + nombre + '.png');
+
+  mostrarFormulario = false;
+  nuevo = this.pokemonVacio();
+  errores: any = {}; // mensajes que manda el backend, uno por campo
 
   aEliminar: Pokemon | null = null; // abre la ventana para confirmar
   subio: Pokemon | null = null;     // abre la ventana de felicidades
@@ -37,7 +51,51 @@ export class AppComponent {
   }
 
   entrar() {
+    this.mostrarFormulario = false;
     this.dentro = true;
+  }
+
+  pokemonVacio() {
+    return {
+      nombre: '', tipo: '', tipoSecundario: '', descripcion: '',
+      imagenUrl: '', nivel: 1, hp: 100, fechaCaptura: ''
+    };
+  }
+
+  abrirFormulario() {
+    this.nuevo = this.pokemonVacio();
+    this.errores = {};
+    this.mostrarFormulario = true;
+  }
+  cambioTipo() {
+    if (this.nuevo.tipoSecundario === this.nuevo.tipo) {
+      this.nuevo.tipoSecundario = '';
+    }
+  }
+
+  registrar() {
+    const datos = {
+      ...this.nuevo,
+      tipoSecundario: this.nuevo.tipoSecundario || null,
+      descripcion: this.nuevo.descripcion || null,
+      imagenUrl: this.nuevo.imagenUrl || null,
+      fechaCaptura: this.nuevo.fechaCaptura || null,
+      entrenadorId: this.elegido!.id // se guarda con tu personaje
+    };
+
+    this.pokemonService.registrar(datos).subscribe({
+      next: () => {
+        this.mostrarFormulario = false;
+        this.tipo = '';
+        this.cargar();
+      },
+      error: respuesta => {
+        this.errores = respuesta.error?.errores ?? {};
+        if (Object.keys(this.errores).length === 0) {
+          alert('No se pudo registrar el Pokémon');
+        }
+      }
+    });
   }
 
   subirNivel(pokemon: Pokemon) {
