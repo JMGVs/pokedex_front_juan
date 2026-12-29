@@ -1,27 +1,41 @@
-# PokedexFrontJuan
+# Pokédex - Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+Página web con diseño retro para administrar los Pokémon de cada entrenador.
+Al entrar se elige un personaje y se muestran solo sus Pokémon.
 
-## Development server
+Funciona junto con la API de
+[pokedex_back_juan](https://github.com/JMGVs/pokedex_back_juan).
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Tecnologías
 
-## Code scaffolding
+- Angular 17
+- Node.js 18 o 20
+- TypeScript
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Cómo ejecutarlo
 
-## Build
+**1. Iniciar el backend**
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Seguir las instrucciones de
+[pokedex_back_juan](https://github.com/JMGVs/pokedex_back_juan) y dejar esa
+terminal abierta.
 
-## Running unit tests
+**2. Descargar el proyecto**
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+En otra terminal:
 
-## Running end-to-end tests
+```powershell
+git clone https://github.com/JMGVs/pokedex_front_juan.git
+cd pokedex_front_juan
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+**3. Instalar e iniciar**
 
-## Further help
+```powershell
+npm.cmd install
+npm.cmd start
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+**4. Abrir en el navegador**
+
+[http://localhost:4200](http://localhost:4200)
