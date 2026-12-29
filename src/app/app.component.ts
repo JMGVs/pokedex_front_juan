@@ -1,16 +1,21 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Entrenador, Pokemon, PokemonService } from './pokemon.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
   pokemones: Pokemon[] = [];
   entrenadores: Entrenador[] = [];
+
+  tipos = ['Agua', 'Dragón', 'Eléctrico', 'Fantasma', 'Fuego', 'Hielo',
+    'Normal', 'Planta', 'Psíquico', 'Roca', 'Tierra', 'Veneno', 'Volador'];
+  tipo = ''; // vacío significa todos
 
   elegido: Entrenador | null = null; // personaje marcado en la primera pantalla
   dentro = false;                    // cambia a true al presionar Seleccionar
@@ -30,5 +35,13 @@ export class AppComponent {
 
   cuantos(entrenador: Entrenador) {
     return this.pokemones.filter(p => p.entrenador.id === entrenador.id).length;
+  }
+
+  // Pokémon del personaje elegido, y del tipo elegido si hay uno
+  get filtrados() {
+    return this.pokemones.filter(p =>
+      p.entrenador.id === this.elegido?.id &&
+      (this.tipo === '' || p.tipo === this.tipo || p.tipoSecundario === this.tipo)
+    );
   }
 }

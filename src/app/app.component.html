@@ -34,6 +34,43 @@
         <b>{{ elegido?.nombre }}</b>
       </div>
       <button (click)="dentro = false">Cambiar personaje</button>
+
+      <h2>Tipo</h2>
+      <select [(ngModel)]="tipo" aria-label="Filtrar por tipo">
+        <option value="">Todos</option>
+        @for (t of tipos; track t) {
+          <option [value]="t">{{ t }}</option>
+        }
+      </select>
     </aside>
+
+    <div class="lista">
+      @for (pokemon of filtrados; track pokemon.id) {
+        <div class="tarjeta">
+          <img [src]="pokemon.imagenUrl" [alt]="pokemon.nombre">
+          <h2>{{ pokemon.nombre }}</h2>
+
+          <p>
+            <span class="tipo">{{ pokemon.tipo }}</span>
+            @if (pokemon.tipoSecundario) {
+              <span class="tipo">{{ pokemon.tipoSecundario }}</span>
+            }
+          </p>
+
+          <p class="descripcion">{{ pokemon.descripcion }}</p>
+          <p><b>Nivel {{ pokemon.nivel }}</b></p>
+
+          <p>Vida: {{ pokemon.hp }}%</p>
+          <div class="barra">
+            <div class="vida" [style.width.%]="pokemon.hp"></div>
+          </div>
+
+          <p>Entrenador: {{ pokemon.entrenador.nombre }}</p>
+          <p>Captura: {{ pokemon.fechaCaptura }}</p>
+        </div>
+      } @empty {
+        <p>No hay Pokémon registrados</p>
+      }
+    </div>
   </div>
 }
